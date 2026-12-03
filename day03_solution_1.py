@@ -1,3 +1,6 @@
+#day 3
+
+#make grid out of data
 def grid(field):
     grid_dict = {"#":set()}
 
@@ -46,11 +49,50 @@ def find_squares_one(grid_dict, row_n, column_m, element):
 
     return number
 
-def find_squares_all(field):
+def find_squares_all(field, fn=find_squares_one):
     grid_dict, row_n, column_m = grid(field)
     result = 0
 
     for element in grid_dict["#"]:
-        result += find_squares_one(grid_dict, row_n, column_m, element)
+        result += fn(grid_dict, row_n, column_m, element)
 
     return result
+
+## day 2 part 2
+
+def distance(element, other):
+    x1, y1 = element
+    x2, y2 = other
+
+    side = ((x1-x2)**2 + (y1-y2)**2)**(1/2)
+
+    return side
+
+
+def find_squares_rotated(grid_dict, row_n, column_m, element):
+    x, y = element
+    number = 0
+
+    for other in grid_dict["#"]:
+        if other != element:
+            side = distance(element, other)
+            hyp = (2**(1/2))*side
+
+            vector_side = (other[0] - element[0], other[1] - element[1])
+
+            #90 deg rotation for vector side (-y, x)
+            p3 = (other[0] - vector_side[1], other[1] + vector_side[0])
+
+            if p3 not in grid_dict["#"]:
+                continue
+
+
+            #90 deg rotation for vector side (-y, x)
+            p4 = (p3[0] - vector_side[0], p3[1] - vector_side[1])
+
+            if p4 not in grid_dict["#"]:
+                continue
+
+            number += 1
+
+    return number
