@@ -60,23 +60,12 @@ def find_squares_all(field, fn=find_squares_one):
 
 ## day 2 part 2
 
-def distance(element, other):
-    x1, y1 = element
-    x2, y2 = other
-
-    side = ((x1-x2)**2 + (y1-y2)**2)**(1/2)
-
-    return side
-
-
 def find_squares_rotated(grid_dict, row_n, column_m, element):
     x, y = element
     number = 0
 
     for other in grid_dict["#"]:
         if other != element:
-            side = distance(element, other)
-            hyp = (2**(1/2))*side
 
             vector_side = (other[0] - element[0], other[1] - element[1])
 
@@ -95,4 +84,4 @@ def find_squares_rotated(grid_dict, row_n, column_m, element):
 
             number += 1
 
-    return number
+    return number/4
